@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { Founders } from "@/components/founders";
 import { LiquidCta } from "@/components/liquid-cta";
 import { PageHero } from "@/components/page-hero";
 import { Watcher } from "@/components/watcher";
-import { founders } from "@/lib/founders";
 
 export const metadata: Metadata = { title: "About", description: "Why Human Theory exists, what we believe, and how we work." };
 
@@ -23,6 +23,7 @@ export default function About() {
         <div className="surface-lime rounded-panel p-8 lg:col-span-7 lg:rounded-br-none lg:p-12"><h2 className="heading text-2xl">Vision</h2><p className="serif mt-10 text-[clamp(2.2rem,4.4vw,4.6rem)]">Organisations that understand people as well as they understand their numbers.</p></div>
         <div className="surface-ink rounded-panel p-8 lg:col-span-5 lg:mt-32 lg:rounded-tl-none lg:p-12"><h2 className="heading text-2xl">Mission</h2><p className="mt-10 text-xl lg:text-2xl">To study how people think, decide and behave, and turn it into something an organisation can use.</p></div>
       </section>
+      <Founders />
       <section aria-labelledby="beliefs" className="surface-blue mx-3 rounded-panel py-20 lg:py-28">
         <div className="shell">
           <h2 id="beliefs" className="display text-[clamp(2.4rem,7vw,7.5rem)]">What we <span className="serif text-[1.15em] text-lime">believe</span></h2>
@@ -37,12 +38,6 @@ export default function About() {
           <p>We’re not a clinical service. We don’t diagnose, treat or assess anyone’s mental health.</p>
         </div>
       </section>
-      {founders.length > 0 && (
-        <section aria-labelledby="founders" className="shell pb-28 lg:pb-40">
-          <h2 id="founders" className="display mb-10 text-[clamp(2.4rem,6vw,6rem)]">Who’s asking</h2>
-          <ul className="grid gap-3 md:grid-cols-2">{founders.map((f) => <li key={f.name} className="surface-ink rounded-panel p-8 lg:p-12"><h3 className="heading text-4xl">{f.name}</h3><p className="mt-2 text-lime">{f.role}</p><p className="mt-6 text-lg">{f.biography}</p></li>)}</ul>
-        </section>
-      )}
       <section className="surface-blue px-3 pt-3 pb-10"><LiquidCta title={<>Curious?<br />Same.</>} action="Say hello" text="If you’ve got a question about people, we’d like to hear it." /></section>
     </>
   );

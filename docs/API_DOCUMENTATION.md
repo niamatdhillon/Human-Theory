@@ -20,6 +20,20 @@ Each call is one transaction. Always pass values as parameters.
 | `signIn` | `email`, `password` | Redirects to `/workspace`, or an error that doesn't reveal whether the account exists |
 | `signOut` | none | Redirects to `/login` |
 
+### Workspace actions (`src/app/workspace/actions.ts`)
+
+Every one goes through `perform` in `src/server/action.ts`: confirm the session, validate with a schema from `src/lib/workspace.ts`, then write with `asUser`. Row Level Security decides whether the write is allowed. It hides rows instead of raising an error, so `must` treats "nothing changed" as a refusal. All return `ok` or `error` with a message and per-field messages.
+
+| Area | Actions |
+|---|---|
+| Team | `saveMyName`, `savePerson`, `setActive`, `changeRole` |
+| Clients | `createClientRecord`, `saveClient`, `addContact`, `removeContact`, `addInteraction` |
+| Projects | `createProject`, `saveProject`, `addMember`, `removeMember`, `addMilestone`, `setMilestone` |
+| Tasks | `addTask`, `setTaskStatus`, `removeTask` |
+| Finance and partnerships | `addMoney`, `setPayment`, `removeMoney`, `addPartnership`, `savePartnership` |
+| Enquiries | `setEnquiry`, `enquiryToClient` |
+| Publishing | `createPiece`, `savePiece` |
+
 ## Reads
 
 | Function | Returns |

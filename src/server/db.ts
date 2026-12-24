@@ -1,7 +1,7 @@
 import "server-only";
 import type { PGlite } from "@electric-sql/pglite";
 import type { Sql } from "postgres";
-import { applyMigrations } from "./apply-migrations.mjs";
+import { applyMigrations, sslFor } from "./apply-migrations.mjs";
 
 export type Query = <T>(text: string, params?: unknown[]) => Promise<T[]>;
 type Database = { transaction: <R>(fn: (q: Query) => Promise<R>) => Promise<R> };
@@ -17,7 +17,9 @@ async function connect(): Promise<Database> {
   if (url) {
     const { default: postgres } = await import("postgres");
     // prepare: false is required by Supabase's transaction pooler.
-    const sql: Sql = postgres(url, { prepare: false, max: 5, idle_timeout: 20 });
+    // fetch_types: false because the driver otherwise looks up our enum types on a second
+    // connection while the first waits inside its transaction: a full pool would deadlock.
+    const sql: Sql = postgres(url, { prepare: false, max: 5, idle_timeout: 20, fetch_types: false, ssl: sslFor(url) });
     return {
       transaction: (fn) =>
         sql.begin((tx) =>

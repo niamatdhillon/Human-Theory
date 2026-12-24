@@ -51,9 +51,9 @@ On the homepage, one crowd of dots reorganises itself through all five steps as 
 |---|---|---|
 | **Website** | Services, research, insights, case studies, contact | Built |
 | **Data and access** | 39 tables, seven roles, client isolation, audit log | Built |
-| **Workspace** | Sign-in, live totals, deadlines, new enquiries | Built, awaiting Supabase |
-| **Operations** | Clients, projects, tasks, team, finance, partnerships | Next |
-| **Research** | Studies, survey builder, consent, participants, datasets | Planned |
+| **Workspace** | Enquiries, clients, projects, tasks, team, finance, partnerships | Built, not yet checked on Supabase |
+| **Publishing** | Write, publish and withdraw insights | Built |
+| **Research** | Studies, survey builder, consent, participants, datasets | Next |
 | **Analytics** | Statistics, text analysis, visualisation | Planned |
 | **Reporting** | Report builder, documents, exports, client release | Planned |
 

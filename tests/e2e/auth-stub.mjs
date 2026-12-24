@@ -2,7 +2,7 @@
 // side of sign-in, not Supabase's. Never used outside the end-to-end tests.
 import { createServer } from "node:http";
 
-const users = { "ceo@example.test": 1, "client@example.test": 2, "norole@example.test": 3 };
+const users = { "ceo@example.test": 1, "client@example.test": 2, "norole@example.test": 3, "admin@example.test": 4, "analyst@example.test": 5, "coo@example.test": 6 };
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const user = (email) => ({ id: `00000000-0000-4000-8000-00000000000${users[email]}`, aud: "authenticated", role: "authenticated", email, app_metadata: {}, user_metadata: {}, created_at: new Date(0).toISOString() });
 

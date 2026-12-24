@@ -23,3 +23,11 @@ export async function applyMigrations(db, root = process.cwd()) {
   }
   return ran;
 }
+
+/**
+ * The driver connects in the clear unless told otherwise. Only a database on
+ * this machine may do that.
+ * @param {string} url
+ * @returns {"require" | false}
+ */
+export const sslFor = (url) => (["localhost", "127.0.0.1"].includes(new URL(url).hostname) ? false : "require");
