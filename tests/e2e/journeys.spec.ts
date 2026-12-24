@@ -27,7 +27,13 @@ test("an enquiry is checked, saved, and reaches the founder's workspace", async 
   await expect(page.getByRole("heading", { name: "Got it." })).toBeVisible();
 
   await signIn(page, "ceo@example.test");
-  await expect(page.getByRole("cell", { name: message })).toBeVisible();
+  await page.getByRole("link", { name: "Enquiries", exact: true }).click();
+  await expect(page.getByText(message)).toBeVisible();
+  // Picking it up makes a client that already holds the contact and the message.
+  await page.getByRole("listitem").filter({ hasText: message }).getByRole("button", { name: "Turn Test Sender into a client" }).click();
+  await expect(page).toHaveURL(/workspace\/clients\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("link", { name: "sender@example.test" })).toBeVisible();
+  await expect(page.getByText(`Website enquiry: ${message}`)).toBeVisible();
 });
 
 test("the workspace is closed to signed-out visitors and wrong passwords", async ({ page }) => {
@@ -71,6 +77,28 @@ test("search and filters query real records", async ({ page }) => {
   await page.goto("/insights?kind='; drop table publications;--");
   await expect(page.getByRole("heading", { level: 3 })).toHaveCount(4);
   expect((await page.goto("/insights/does-not-exist"))?.status()).toBe(404);
+
+  // Kept in this test because publishing changes the counts above.
+  await signIn(page, "ceo@example.test");
+  await page.getByRole("link", { name: "Publishing" }).click();
+  await page.getByText("Start a draft").click();
+  await page.getByLabel("Title").fill("DEMO DATA: what’s in a queue?");
+  await page.getByLabel("Type").selectOption("paper");
+  await page.getByRole("button", { name: "Start writing" }).click();
+  await expect(page).toHaveURL(/publishing\/[0-9a-f-]{36}$/);
+  expect((await page.request.get("/insights/demo-data-whats-in-a-queue")).status()).toBe(404);
+  await page.getByLabel("Text", { exact: false }).first().fill("DEMO DATA body.");
+  await page.getByLabel("Status").selectOption("published");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Research can’t be published without its method.")).toBeVisible();
+  await expect(page.getByLabel("Text", { exact: false }).first()).toHaveValue("DEMO DATA body.");
+  await page.getByLabel("Method").fill("DEMO DATA method.");
+  await page.getByLabel("Limitations").fill("DEMO DATA limits.");
+  await page.getByLabel("Authors").fill("Demo One, Demo Two");
+  await page.getByRole("button", { name: "Save" }).click();
+  await page.getByRole("link", { name: "See it on the website" }).click();
+  await expect(page.locator("h1")).toHaveText("DEMO DATA: what’s in a queue?");
+  await expect(page.getByText("Demo One, Demo Two")).toBeVisible();
 });
 
 test("the menu works from the keyboard and gives focus back", async ({ page }) => {

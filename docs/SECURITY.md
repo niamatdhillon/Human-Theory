@@ -21,7 +21,7 @@
 3. **No CAPTCHA.** If the trap field and rate limit aren't enough, add Cloudflare Turnstile inside `sendEnquiry`.
 4. **The rate limit trusts proxy headers.** Correct on Vercel, which sets them. Not safe behind an unknown proxy.
 5. **No multi-factor sign-in yet.** Turn it on in Supabase for staff before real data goes in.
-6. **No password reset or invitation screens yet.** Use the Supabase dashboard until Phase 5.
+6. **No password reset or invitation screens yet.** Use the Supabase dashboard for now.
 7. **File uploads don't exist yet.** The table limits types and size; Phase 8 must also check file contents.
 8. **Automatic deletion isn't built.** Retention periods are a founder decision.
 

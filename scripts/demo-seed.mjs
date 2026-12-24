@@ -35,7 +35,9 @@ for (const [i, [slug, kind, vertical, title]] of pubs.entries()) {
     [slug, kind, vertical, title, filler, i]);
 }
 // Sign-ins used by the end-to-end tests; the ids match tests/e2e/auth-stub.mjs.
-const people = [["00000000-0000-4000-8000-000000000001", "ceo@example.test", "ceo", "Demo Founder"], ["00000000-0000-4000-8000-000000000002", "client@example.test", "client", "Demo Client"], ["00000000-0000-4000-8000-000000000003", "norole@example.test", null, ""]];
+const people = [["00000000-0000-4000-8000-000000000001", "ceo@example.test", "ceo", "Demo Founder"], ["00000000-0000-4000-8000-000000000002", "client@example.test", "client", "Demo Client"], ["00000000-0000-4000-8000-000000000003", "norole@example.test", null, ""],
+  ["00000000-0000-4000-8000-000000000004", "admin@example.test", "super_admin", "Demo Administrator"], ["00000000-0000-4000-8000-000000000005", "analyst@example.test", "analyst", "Demo Analyst"],
+  ["00000000-0000-4000-8000-000000000006", "coo@example.test", "coo", "Demo Operations Founder"], ["00000000-0000-4000-8000-000000000007", "newcomer@example.test", null, "Demo Newcomer"]];
 for (const [id, email, role, name] of people) {
   await db.query("insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, $3)", [id, email, { full_name: name }]);
   if (role) await db.query("insert into user_roles (profile_id, role_key) values ($1, $2)", [id, role]);

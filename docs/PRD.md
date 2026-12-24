@@ -46,7 +46,6 @@ Each is cheap to change now and expensive later. Correct any that are wrong.
 
 | Item | Blocks |
 |---|---|
-| Names, biographies, verified credentials, photographs | Founding team section |
 | **Trade mark status.** The brief writes HUMAN THEORY®. In India it is an offence to represent an unregistered mark as registered (Trade Marks Act 1999, s. 107), so the site omits ® | Using the symbol |
 | Registered business name, address, public contact email | Privacy notice, footer |
 | Named person for privacy requests and grievances | Privacy notice; taking real enquiries |
