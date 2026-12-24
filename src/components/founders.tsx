@@ -26,9 +26,10 @@ export function Founders() {
                 </h3>
                 <Image {...f.photo} alt={f.photo.alt} sizes="(min-width: 64rem) 46vw, 94vw" className={`h-auto max-w-none ${look.photo}`} />
               </div>
-              <div className="grid gap-x-10 gap-y-5 px-2 pt-7 sm:grid-cols-[1fr_1.9fr]">
-                <div><p className="heading text-xl">{f.role}</p><p className="serif mt-2 text-2xl text-blue">{f.focus}</p></div>
-                <div className="grid gap-4 text-lg">{f.biography.map((text) => <p key={text}>{text}</p>)}</div>
+              <div className="grid gap-6 px-2 pt-7">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1"><p className="heading text-2xl">{f.role}</p><p className="serif text-2xl text-blue">{f.focus}</p></div>
+                {f.quote && <figure className="border-t-2 pt-6"><blockquote className="serif text-[clamp(1.7rem,2.5vw,2.4rem)] leading-tight">“{f.quote.text}”</blockquote><figcaption className="mt-3">{f.quote.by}</figcaption></figure>}
+                <div className={`grid max-w-[68ch] gap-5 text-lg ${f.quote ? "" : "border-t-2 pt-6"}`}>{f.biography.map((text, n) => <p key={text} className={n === 0 ? "text-xl font-semibold" : ""}>{text}</p>)}</div>
               </div>
             </li>
           );
